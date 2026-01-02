@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>My Letter for Mahira ❤️</title>
+<style>
+body{margin:0; padding:0; background:linear-gradient(135deg,#ffd1dc,#ffb6c1); font-family:Arial,sans-serif; display:flex; flex-direction:column; align-items:center; justify-content:center; height:100vh; overflow:hidden;}
+.card{background: rgba(255,255,255,0.3); backdrop-filter:blur(10px); border-radius:25px; padding:25px; width:90%; max-width:400px; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,0.2);}
+h1{color:#c2185b;}
+p{color:#4a4a4a; font-size:16px; line-height:1.5;}
+#cake{width:150px; cursor:pointer; margin-top:15px; position:relative; z-index:2;}
+.heart{position:absolute;width:25px;height:25px;}
+.confetti{position:absolute;width:8px;height:8px;background:#c2185b;animation:fall 2s linear infinite;}
+@keyframes fall{0%{transform:translateY(0);}100%{transform:translateY(400px);}}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h1>My Letter for Mahira ❤️</h1>
+<p>
+Dear Mahira,<br><br>
+From the moment I met you, my world has changed in ways I never imagined.<br>
+Your smile has the power to brighten even my darkest days, and your eyes hold a beauty that words cannot describe.<br>
+Every time I see you laugh, I feel like the luckiest person alive.<br><br>
+
+You are not just the girl I admire; you are my inspiration, my comfort, and my joy.<br>
+Even in silence, I feel your presence in my thoughts, and it fills my heart with happiness.<br><br>
+
+I love the little things about you — the way your eyes light up when you are excited, the way you care for others, and the gentle kindness that flows from your heart.<br>
+You make me want to be a better person every single day.<br><br>
+
+On this special day, your birthday, I want to promise you something: that I will always cherish you, respect you, and support you in everything you do.<br>
+Even when life gets complicated, I will be there, holding your hand, smiling with you, and sharing every moment together.<br><br>
+
+You are my favorite thought, my happiest memory, and my dream for the future.<br>
+I love you more than words can ever capture, and I want you to always remember that in my heart, you are the most precious person.<br><br>
+
+Happy Birthday, Mahira. May your day be filled with laughter, love, and all the joy you bring to the world just by being you.<br>
+I am so grateful for every moment we share, and I cannot wait to create countless more memories together.<br><br>
+
+Forever yours,<br>
+Shabeeh ❤️
+</p>
+
+<img src="cake.png" id="cake">
+<p style="margin-top:10px;font-weight:bold;color:#6a1b9a;">— Shabeeh 💌</p>
+</div>
+
+<script>
+let cake=document.getElementById('cake');
+cake.addEventListener('click',()=>{
+  for(let i=0;i<15;i++){
+    let heart=document.createElement('img');
+    heart.src='heart.png';
+    heart.className='heart';
+    heart.style.left=(Math.random()*90)+'%';
+    heart.style.top='50%';
+    document.body.appendChild(heart);
+    setTimeout(()=>{heart.remove();},3000);
+  }
+  for(let i=0;i<20;i++){
+    let c=document.createElement('div');
+    c.className='confetti';
+    c.style.left=(Math.random()*100)+'%';
+    c.style.background='hsl('+Math.random()*360+',70%,50%)';
+    document.body.appendChild(c);
+    setTimeout(()=>{c.remove();},3000);
+  }
+});
+</script>
+
+</body>
+</html>

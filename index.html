@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Mahira ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.card {
+  background: white;
+  border-radius: 25px;
+  padding: 20px;
+  width: 90%;
+  max-width: 350px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.quote {
+  margin-top: 10px;
+  font-size: 16px;
+  color: #555;
+  animation: fade 4s infinite;
+}
+
+@keyframes fade {
+  0% {opacity:0;}
+  50% {opacity:1;}
+  100% {opacity:0;}
+}
+
+button {
+  margin-top: 15px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 15px;
+  background: #c2185b;
+  color: white;
+  font-size: 16px;
+}
+
+#typing {
+  margin-top: 20px;
+  font-size: 22px;
+  font-weight: bold;
+  color: #c2185b;
+  min-height: 30px;
+}
+
+#countdown {
+  margin-top: 10px;
+  font-size: 18px;
+  color: #6a1b9a;
+  font-weight: bold;
+}
+
+/* popup */
+#popup {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+#popupBox {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  width: 80%;
+  max-width: 300px;
+}
+</style>
+</head>
+
+<body onclick="playMusic()">
+
+<div class="card">
+  <img id="slide" src="mahira1.jpg">
+  <div class="quote" id="quote">Your smile is my favorite view ❤️</div>
+
+  <div id="countdown">Loading countdown...</div>
+
+  <button onclick="goLetter()">Open My Letter ❤️</button>
+
+  <div id="typing"></div>
+</div>
+
+<!-- Popup -->
+<div id="popup">
+  <div id="popupBox">
+    <h2 style="color:#c2185b;">🎁 Surprise!</h2>
+    <p>
+      Mahira, I love your smile,  
+      I love your eyes,  
+      and I love you more than words can say 💖
+    </p>
+    <button onclick="closePopup()">Close ❤️</button>
+  </div>
+</div>
+
+<audio id="music" src="jhol.mp3"></audio>
+
+<script>
+// slideshow
+const images = ["mahira1.jpg","mahira2.jpg","mahira3.jpg"];
+const quotes = [
+  "Your smile is my favorite view ❤️",
+  "Your eyes are my peace ✨",
+  "You are my happiest thought 💕"
+];
+let i = 0;
+
+setInterval(() => {
+  i = (i + 1) % images.length;
+  document.getElementById("slide").src = images[i];
+  document.getElementById("quote").innerText = quotes[i];
+}, 4000);
+
+// music
+let played = false;
+function playMusic() {
+  if (!played) {
+    document.getElementById("music").play();
+    played = true;
+  }
+}
+
+// letter
+function goLetter() {
+  window.location.href = "letter.html";
+}
+
+// countdown
+const birthday = new Date("January 18, 2026 00:00:00").getTime();
+setInterval(() => {
+  const now = new Date().getTime();
+  const d = birthday - now;
+  if (d < 0) {
+    document.getElementById("countdown").innerHTML =
+      "🎉 Happy Birthday Mahira 🎉";
+    return;
+  }
+  const days = Math.floor(d / (1000*60*60*24));
+  const hrs = Math.floor((d%(1000*60*60*24))/(1000*60*60));
+  const mins = Math.floor((d%(1000*60*60))/(1000*60));
+  const secs = Math.floor((d%(1000*60))/1000);
+  document.getElementById("countdown").innerHTML =
+    `⏳ ${days}d ${hrs}h ${mins}m ${secs}s`;
+}, 1000);
+
+// popup
+setTimeout(() => {
+  document.getElementById("popup").style.display = "flex";
+}, 5000);
+
+function closePopup() {
+  document.getElementById("popup").style.display = "none";
+}
+
+// typing animation
+const text = "I love you, Mahira ❤️";
+let t = 0;
+function typeLove() {
+  if (t < text.length) {
+    document.getElementById("typing").innerHTML += text.charAt(t);
+    t++;
+    setTimeout(typeLove, 120);
+  }
+}
+setTimeout(typeLove, 7000);
+</script>
+
+</body>
+</html>
